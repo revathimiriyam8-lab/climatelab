@@ -67,3 +67,13 @@ test('docs/science/INDEX.md references valid documentation files on disk', () =>
     assert.equal(fs.existsSync(path.resolve('docs/science', rel)), true, `Missing doc: ${rel}`);
   }
 });
+
+import { CLIMATE_MODEL_VERSION, auditModelGovernanceRegistry, checkScientificArchitectureBoundaries, verifyReferenceFixtures } from '../climateModels.ts';
+
+test('release gate: governance audit, reference fixtures, and architecture boundaries all pass', () => {
+  assert.equal(CLIMATE_MODEL_VERSION, '1.1.0-edu');
+  assert.equal(auditModelGovernanceRegistry().passed, true);
+  assert.equal(verifyReferenceFixtures().passed, true);
+  assert.equal(checkScientificArchitectureBoundaries().passed, true);
+  assert.equal(fs.existsSync(path.resolve('docs/RELEASE_NOTES.md')), true);
+});
