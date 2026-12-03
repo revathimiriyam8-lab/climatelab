@@ -58,3 +58,12 @@ test('scientific calculation benchmark completes 30 coupled scenario runs rapidl
   const elapsedMs = performance.now() - start;
   assert.ok(elapsedMs < 2000, `Benchmark exceeded 2000ms budget: ${elapsedMs}ms`);
 });
+
+test('docs/science/INDEX.md references valid documentation files on disk', () => {
+  const indexText = fs.readFileSync(path.resolve('docs/science/INDEX.md'), 'utf-8');
+  const matches = Array.from(indexText.matchAll(/\(([^)]+)\)/g)).map((m) => m[1]);
+  assert.ok(matches.length >= 14);
+  for (const rel of matches) {
+    assert.equal(fs.existsSync(path.resolve('docs/science', rel)), true, `Missing doc: ${rel}`);
+  }
+});

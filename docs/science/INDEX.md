@@ -1,0 +1,17 @@
+# ClimateLab Scientific Documentation Index
+
+- [Model Governance & Review Checklist](MODEL_GOVERNANCE.md)
+- [Units & Dimensional Metadata](UNITS_AND_DIMENSIONS.md)
+- [Input Validation & Physical Bounds](INPUT_VALIDATION.md)
+- [Deterministic Reference Fixtures](REFERENCE_FIXTURES.md)
+- [Numerical Precision & Tolerances](PRECISION_AND_TOLERANCES.md)
+- [Model Assumptions Registry](MODEL_ASSUMPTIONS.md)
+- [Synthetic Dataset Provenance](SYNTHETIC_DATASET_PROVENANCE.md)
+- [Uncertainty Terminology](UNCERTAINTY_TERMINOLOGY.md)
+- [Reproducible Calculation Environment](REPRODUCIBLE_ENVIRONMENT.md)
+- [Architecture & Model Boundaries](ARCHITECTURE_AND_BOUNDARIES.md)
+- [Temperature & Historical Datasets](TEMPERATURE_AND_DATASETS.md)
+- [Hydrology & Carbon Models](HYDROLOGY_AND_CARBON.md)
+- [Land, Energy & Biodiversity](LAND_ENERGY_BIODIVERSITY.md)
+- [Climate Risk & Impact Analytics](RISK_AND_IMPACT.md)
+- [TypeScript / Python Parity Fixtures](PARITY_FIXTURES.json)
