@@ -44,3 +44,17 @@ test('property invariants hold across 25 deterministic CO2 and ECS combinations'
     assert.ok(bio.meanSpeciesIndex >= 6 && bio.meanSpeciesIndex <= 100);
   }
 });
+
+import { runIntegratedScenario, STANDARD_BENCHMARK_SCENARIOS } from '../climateModels.ts';
+
+test('scientific calculation benchmark completes 30 coupled scenario runs rapidly', () => {
+  const start = performance.now();
+  for (let i = 0; i < 10; i++) {
+    for (const sc of STANDARD_BENCHMARK_SCENARIOS) {
+      const out = runIntegratedScenario(sc);
+      assert.ok(Number.isFinite(out.temp2100C));
+    }
+  }
+  const elapsedMs = performance.now() - start;
+  assert.ok(elapsedMs < 2000, `Benchmark exceeded 2000ms budget: ${elapsedMs}ms`);
+});

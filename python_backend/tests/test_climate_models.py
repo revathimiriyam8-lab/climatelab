@@ -195,3 +195,13 @@ def test_property_monotonicity_across_parameter_grid():
         low_ecs = run_two_box_ebm(calculate_radiative_forcing(co2)["total_wm2"], ecs_celsius=1.8, horizon_years=40)
         high_ecs = run_two_box_ebm(calculate_radiative_forcing(co2)["total_wm2"], ecs_celsius=4.2, horizon_years=40)
         assert high_ecs[-1]["surface_temp_c"] > low_ecs[-1]["surface_temp_c"]
+
+import time
+
+
+def test_python_ebm_benchmark_throughput():
+    t0 = time.perf_counter()
+    for _ in range(50):
+        series = run_two_box_ebm(target_forcing_wm2=4.8, ecs_celsius=3.0, horizon_years=75)
+        assert len(series) == 76
+    assert (time.perf_counter() - t0) < 2.0
